@@ -1,0 +1,51 @@
+{
+   "extractor": {
+
+	   "tumblr": {
+         "directory" : {
+            "locals().get('reblogged_from_id')" : ["tumblr", "{reblogged_root_name}"],
+            "" : ["tumblr", "{blog_name}"]
+         },
+
+         "likes":
+            {
+               "posts"   : "video,photo,link",
+               "external": true,
+               "reblogs" : true
+            },
+
+         "filename": 
+            {
+            "": "tumblr_{blog_name}_{id_string}.{extension}",
+            "locals().get('reblogged_from_id')" : "tumblr_{reblogged_root_name}_{reblogged_root_id}.{extension}"
+            }
+      },
+
+      "instagram": {
+         "cookies": ["firefox"],
+         "sleep-request": "6.0-12.0",
+
+         "api"        : "rest",
+         "cursor"     : true,
+         "include"    : "posts",
+         "max-posts"  : null,
+         "metadata"   : false,
+         "order-files": "asc",
+         "order-posts": "asc",
+         "previews"   : false,
+         "videos"     : true,
+
+         "filename": "instagram_{username}_{shortcode}.{extension}"
+      }
+   },
+
+   "post-processor" : [
+      {  
+         "name" : "metadata",
+         "include" : ["blog_name", "post_url", "id" ,"date", "summary", "tags", "date", "shortcode", "post_url", "username", "description"],
+
+         "event" : "post"
+      }
+   ]
+}
+
